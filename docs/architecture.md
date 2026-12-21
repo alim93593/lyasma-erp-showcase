@@ -1,20 +1,67 @@
-# Architecture and data design
+# المعمارية
 
-## Client
-Flutter desktop app (Windows first). Clean Architecture per feature, Cubit state management, dependency injection, repositories that return a result or a failure. All texts come from translation files, all colors from one theme.
+## الشكل العام
 
-## Data
-- Each device keeps a local database (Drift on SQLite) and works fully offline.
-- Planned: a NestJS and PostgreSQL server holds the shared copy. Changes go through a local outbox with idempotency keys and are pulled by cursor.
-- Company isolation: one database file per company plus a tenant id on every row. A query without the tenant filter cannot reach another company by accident.
-- Branches: branch-scoped data carries a branch id. Owners and multi-branch roles see consolidated numbers.
-- Money: integer piastres. VAT rate comes from company settings.
+```
+التطبيق (Flutter، ويندوز)
+   ├── قاعدة بيانات محلية لكل شركة (Drift / SQLite)
+   └── طبقة شبكة (Dio) ── REST ──> السيرفر (NestJS)
+                                        └── PostgreSQL
+```
 
-## Conflicts
-Sales and documents are append-only, so they never conflict. Editable records use last write wins. The overwritten version is always kept and every conflict appears in a visible list. No silent data loss, no lost sale, no wrong stock or balance.
+البرنامج بيفتح ويشتغل من غير نت. لما النت يرجع، بيتكلم مع السيرفر. ده اللي بيخلي الكاشير مايقفش لو الخط قطع.
 
-## Security (planned)
-Sign in by phone or email. Short-lived access tokens, rotating refresh tokens with reuse detection, tokens bound to device and company, idle and absolute timeouts, server-side revoke, login rate limits and lockout, two-factor for owner and accountant, audit trail, secure token storage on the device. Permissions are checked on the server on every request.
+## التطبيق
 
-## Engineering rules
-One task per commit, a written spec before any code, no code comments, small files, an automated rules check and tests before every commit.
+بنية feature-first، وده مبدأ ثابت في المشروع: كل موديول فيه تلات طبقات جوّاه، ومفيش مجلد `presentation` واحد بيتلم فيه كل حاجة.
+
+```
+lib/
+  app/          bootstrap, router, shell
+  core/         config, database, network, permissions, entitlement, theme, widgets
+  modules/
+    sales/      data/ domain/ presentation/
+    inventory/  data/ domain/ presentation/
+    accounting/ ...
+    purchasing/ hr_payroll/ partners/ reports/ settings/ sync/ admin/ auth/ branches/ catalogue/ items/
+```
+
+- **data**: datasources (API أو قاعدة محلية)، موديلات، مستودعات بتنفّذ واجهة الـ domain.
+- **domain**: الكيانات، واجهات المستودعات، الـ use cases. مفيش أي اعتماد على Flutter أو الشبكة هنا.
+- **presentation**: cubit والحالة والودجتس والشاشات.
+
+**الاختيارات التقنية:**
+
+| الحاجة | الاختيار | ليه |
+| --- | --- | --- |
+| إدارة الحالة | flutter_bloc | حالة صريحة وقابلة للاختبار، ومفصولة عن الودجت |
+| المسارات | go_router | مسارات معلنة، وحماية المسارات حسب الجلسة والترخيص |
+| الحقن | get_it | ربط واضح ومكان واحد لتعريف الخدمات |
+| الأخطاء | dartz `Either` + `Failure` | الفشل جزء من نوع النتيجة، مش استثناء متنسي |
+| قاعدة محلية | drift | SQL مكتوب بالنوع، وmigrations، وقاعدة لكل شركة |
+| الشبكة | Dio + interceptor | تجديد التوكن وتمرير اللغة والفرع في مكان واحد |
+| الفلوس | `int` بالقروش | مفيش كسور عشرية ولا فروق تقريب |
+| الترجمة | easy_localization | عربي أولاً، RTL كامل، وإنجليزي جنبه |
+
+## السيرفر
+
+- NestJS مع PostgreSQL، وSwagger موثّق عليه كل مسار.
+- **عزل الشركات:** عمود `tenant_id` على كل جدول، والسيرفر بيفلتر بيه في كل استعلام، وفيه اختبارات عزل.
+- **الصلاحيات:** كل مسار عليه الدور والصلاحية المطلوبة، والقائمة في التطبيق بتتبني من نفس الأدوار.
+- **الردود:** غلاف واحد لكل مسار — `success`, `code`, `message`, `data`, `fields`. التطبيق بيفك الغلاف في مكان واحد.
+- **الأخطاء:** رسالة بالعربي والإنجليزي حسب لغة الطلب، وأخطاء حقول مفصّلة.
+- **الجداول:** 36 جدول و38 migration مرقّمة.
+
+## الأمان
+
+- توكن وصول قصير العمر + توكن تجديد، بيتجدّدوا في interceptor واحد.
+- كلمات المرور متخزنة بهاش، مش نص.
+- الترخيص موقّع بمفتاح، والتطبيق بيتحقق منه بمفتاح عمومي مثبّت جوّاه.
+- فحص التاريخ بيجي من وقت السيرفر، مش وقت الجهاز.
+- الصلاحيات بتتفرض على السيرفر، والقائمة في التطبيق مجرد عرض.
+
+## إزاي بتتأكد إن الشغل صح
+
+- 81 ملف اختبار في التطبيق و153 ملف اختبار في السيرفر.
+- 20 مواصفة مكتوبة (spec → plan → tasks) قبل الكود، وكل مواصفة ليها معايير قبول.
+- قواعد المشروع مكتوبة في `CONSTITUTION.md` جوه المستودع الخاص، وفيها قواعد الشبكة والفلوس والبنية، ومخالفتها بتوقف البناء.

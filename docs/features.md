@@ -1,20 +1,82 @@
-# Features
+# الخصائص
 
-Status key: Designed means screens exist in the design file. Built means code exists and has automated tests. Planned means neither.
+دي قايمة الخصائص اللي النظام بيغطيها، مقسّمة على الأقسام. الحالة جنب كل بند بتقول الحقيقة: شغال في الكود، متصمم بس، أو لسه.
 
-| Area | What it does | Status |
-|---|---|---|
-| Foundation | Theme in light and dark, Arabic RTL and English, role-based menus, branch switcher | Built (tested on Linux only) |
-| Shared widgets | Cards, buttons, status tags, KPI tiles, empty states, money formatting | Built (tested on Linux only) |
-| Local database | Offline database with one file per company | Built (tested on Linux only) |
-| Retail and cashier | Keyboard-first cashier, barcode, receipts, returns, shifts, daily closing | Designed |
-| Items | Catalog, units, barcodes, price lists | Designed |
-| Customers and suppliers | One partner model, statements, balances | Designed |
-| Inventory | Stock by branch, transfers, stocktake, reorder suggestions | Designed |
-| Purchasing | Purchase invoices, returns, supplier payments | Designed |
-| Accounting and treasury | Chart of accounts, journal, cash and banks, trial balance, statements | Designed |
-| HR and payroll | Employees, attendance, leave, advances, payroll | Designed |
-| Reports | Sales, profit, stock and debt dashboards, Excel and PDF export | Designed |
-| Quotes, held invoices, wallet payments | Sales helpers | Designed |
-| Onboarding, license, backup, sync status, lock screen, search, notifications | Company setup and daily safety | Designed |
-| Server and sync | API, accounts, sessions, offline sync with conflict list | In progress (server skeleton only) |
+## المبيعات
+
+| البند | الحالة |
+| --- | --- |
+| فاتورة بيع بأصناف وكميات وأسعار | شغال (كود + سيرفر) |
+| رقم فاتورة متسلسل لكل فرع | شغال |
+| تحصيل كاش/شبكة/آجل | شغال |
+| خصم على السطر وخصم على الفاتورة | شغال |
+| مرتجع بيع بيعيد للمخزون وللخزينة | شغال |
+| وردية كاشير: فتح، تقفيل، فرق متوقع/فعلي | شغال |
+| كاشير — شاشة التحصيل والمرتجعات | شغال |
+| محاسب — شاشة الورديات | شغال |
+| عروض وخصومات مجدولة | متصمم |
+| طباعة إيصال 58/80 مم | متصمم، مش متوصّل |
+
+## المشتريات
+
+| البند | الحالة |
+| --- | --- |
+| فاتورة شراء وموردين | سيرفر شغال، شاشة لسه |
+| أمر شراء ودورة موافقة | متصمم |
+| مرتجع شراء | متصمم |
+
+## المخزون
+
+| البند | الحالة |
+| --- | --- |
+| مخازن متعددة وأرصدة | سيرفر شغال، شاشة لسه |
+| تحويل بين المخازن (يظهر "تحت الطريق" لحد الاستلام) | متصمم |
+| جرد وفرق الجرد | متصمم |
+| باركود Code128 / EAN13 وملصقات | متصمم |
+
+## الحسابات والخزينة
+
+| البند | الحالة |
+| --- | --- |
+| قيود مزدوجة (مدين/دائن) | سيرفر شغال |
+| خزينة وبنوك وسندات قبض وصرف | سيرفر شغال، شاشة لسه |
+| مراكز التكلفة والأصول الثابتة | محتاج قرار |
+| تقرير الأرصدة وميزان المراجعة | سيرفر شغال، شاشة لسه |
+
+## الموظفين والمرتبات
+
+| البند | الحالة |
+| --- | --- |
+| ملف موظف وحضور وانصراف | سيرفر شغال |
+| مرتبات وسلف وخصومات وإجازات | سيرفر شغال، شاشة لسه |
+
+## التقارير
+
+مبيعات يومية، أرباح، مخزون، أعمار ديون، ضريبة، تقفيل يومية، كشف حساب — كلها مسارات على السيرفر، وشاشاتها لسه. التقارير بتتطبع HTML وتتحفظ PDF.
+
+## الصلاحيات والفروع
+
+| البند | الحالة |
+| --- | --- |
+| سبعة أدوار جاهزة (مالك، مدير، كاشير، محاسب، مدير مالي، ...) | شغال |
+| القائمة بتتبني حسب دور المستخدم | شغال |
+| صلاحية لكل مسار على السيرفر | شغال |
+| صلاحية لكل زرار واختصار كيبورد | متصمم |
+| فروع متعددة وفرع لكل مستخدم | شغال |
+
+## الترخيص والإدارة
+
+| البند | الحالة |
+| --- | --- |
+| شاشة انتهاء الترخيص بتمنع فتح البرنامج | شغال |
+| تحقق من التاريخ من سيرفر (مش تاريخ الجهاز) | شغال |
+| لوحة المالك: شركات، تفعيل، تمديد، إيقاف، خصائص | شغال جزئياً |
+| باقات واشتراكات ودفع | متصمم |
+
+## المزامنة
+
+| البند | الحالة |
+| --- | --- |
+| أوفلاين على جهاز الكاشير | شغال (قاعدة محلية لكل شركة) |
+| مزامنة مع السيرفر | لسه |
+| حل تعارضات (سجل إضافي للبيع، آخر كتابة تكسب في المسموح، وقايمة تعارض للمدير) | متصمم |

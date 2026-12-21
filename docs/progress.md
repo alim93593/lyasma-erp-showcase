@@ -1,17 +1,45 @@
-# Progress
+# الحالة
 
-Updated at each milestone.
+آخر تحديث: ديسمبر 2026.
 
-## Done
-- Design: about 440 frames, light and dark, desktop and mobile, Arabic RTL.
-- Spec 001 Foundation: theme, translations, roles, role menus, branch switcher. Tests pass on Linux.
-- Spec 002 Shared widgets and money formatting. Tests pass on Linux.
-- Spec 003 Local database with company isolation. Tests prove one company cannot read another. Tests pass on Linux.
-- Spec 004 API foundation: server starts, one health endpoint, Swagger docs. Tests pass locally.
+## التطبيق
 
-## Next
-- Spec 005 API sign-up, sign-in, roles and sessions (spec written, code not started).
-- Onboarding and the cashier screen.
+| الحاجة | الحالة |
+| --- | --- |
+| ملفات Dart | 233 |
+| ملفات اختبار | 81 |
+| مواصفات مكتوبة | 20 |
+| شاشات موجودة كصفحات | 10 (دخول، دخول إدارة، تفعيل، إنشاء شركة، لوحة الإدارة، كاشير، ورديات، انتهاء ترخيص، خطأ إعدادات، خطأ وقت) |
+| أقسام الشاشة الرئيسية اللي ليها شاشة حقيقية | المبيعات والورديات فقط؛ الباقي صفحات مؤقتة |
+| تسجيل دخول حقيقي على السيرفر | شغال |
+| قاعدة بيانات محلية لكل شركة | شغال |
+| مزامنة | لسه |
+| طباعة | متصمم، مش متوصّل |
+| بناء ويندوز نهائي وتجربة على جهاز | لسه |
 
-## Not verified yet
-Nothing has been run on Windows or on a real device. The server is not deployed yet.
+## السيرفر
+
+| الحاجة | الحالة |
+| --- | --- |
+| Controllers | 45 |
+| مسارات API | 101 |
+| جداول | 36 |
+| Migrations | 38 |
+| ملفات اختبار | 153 |
+| عزل الشركات بـ tenant_id | شغال + اختبارات |
+| صلاحيات لكل مسار | شغال |
+| مسارات شغالة على البيئة المنشورة | 24 من 101 — البيئة المنشورة متأخرة عن الفرع الرئيسي |
+| تحويل الفلوس لقروش | اتعمل في الفرع، والـ migration مكتوب ومتشغّلش على قاعدة حقيقية لسه |
+
+## اللي ناقص وواضح
+
+1. أقسام الشاشة الرئيسية المؤقتة: المخزون، المشتريات، الحسابات، التقارير، الإعدادات.
+2. المزامنة بين الفرع والسيرفر، والتحويلات بين المخازن، والجرد.
+3. الطباعة: إيصالات حرارية وتقارير A4 وملصقات.
+4. نشر السيرفر بنفس نسخة الفرع.
+5. تجربة كاملة على ويندوز بجهاز كاشير حقيقي.
+6. التصميم: ملف الفيجما المربوط بالمشروع مش مكتمل؛ الشغل الحقيقي في الملف القديم.
+
+## اللي بيتم التأكد منه قبل ما نقول "خلصان"
+
+تعريف "جاهز" في المشروع ده مش "الكود بيعدّي": فاتورة بيع كاملة (صنف ← رقم فاتورة ← تحصيل ← طباعة)، ورديات أوتوماتيك بفرق متوقع/فعلي، مرتجعات مرقّمة بترجع للمخزون والفلوس، وتسجيل دخول حقيقي بأدوار، وكل ده على السيرفر مع مزامنة الفرع.

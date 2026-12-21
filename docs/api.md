@@ -1,16 +1,54 @@
-# API overview
+# واجهة الـ API
 
-- REST with JSON, versioned under `/v1`.
-- Every operation is a POST with a JSON body. Nothing sensitive goes in URLs or logs.
-- Swagger UI at `/docs` and OpenAPI JSON at `/docs-json` once deployed.
-- HTTPS only, authentication on every route except sign-in and health, tenant isolation, input validation and rate limiting.
+السيرفر REST، وكل العمليات `POST` (قرار أمني مقصود، مش خطأ)، وكل مسار بيرجّع نفس الغلاف.
 
-## Today
-| Route | Purpose |
-|---|---|
-| POST /v1/health | Server status, name and version |
+## الغلاف
 
-## Planned groups
-Auth and sessions, users and roles, sync push and pull, items, partners, documents, stock, accounts and journal, reports.
+```json
+{
+  "success": true,
+  "code": "ok",
+  "message": "",
+  "data": { },
+  "fields": []
+}
+```
 
-The server is not deployed yet. This page will link the live docs when it is.
+- `success` — نجاح أو فشل.
+- `code` — كود ثابت بيتقرأ في التطبيق، مش نص حر.
+- `message` — رسالة للمستخدم بلغة الطلب.
+- `data` — الحمولة، وليها موديل مستقل لكل مسار في التطبيق.
+- `fields` — أخطاء الحقول: اسم الحقل + كود الخطأ.
+
+## المصادقة
+
+- `Authorization: Bearer <access_token>` على كل مسار محمي.
+- توكن وصول قصير + توكن تجديد، والتطبيق بيجدّد تلقائي في interceptor واحد.
+- هيدر اللغة بيحدد لغة الرسائل، وهيدر الفرع بيحدد الفرع الحالي.
+
+## مجموعات المسارات
+
+| المجموعة | أمثلة |
+| --- | --- |
+| المصادقة | تسجيل دخول، تجديد، خروج، خروج من كل الأجهزة |
+| الإدارة | دخول الإدارة، تفعيل جهاز، شركات، تمديد، إيقاف، خصائص |
+| الفروع | فروع المستخدم الحالي |
+| المبيعات | فواتير، مرتجعات (حفظ وقايمة) |
+| المشتريات | فواتير شراء، موردين، أوامر شراء |
+| المخزون | أرصدة، حركات، تحويلات، جرد |
+| الحسابات | قيود، سندات، خزائن |
+| التقارير | لوحة، مبيعات يومية، أرصدة، أعمار ديون، مخزون، ملخص ضريبة |
+| الترخيص | جلب ترخيص موقّع ومفتاح التحقق |
+| الصحة | فحص حالة السيرفر |
+
+إجمالي المسارات في الكود: **101** موزّعة على 45 controller.
+
+## العزل والصلاحيات
+
+- كل جدول فيه `tenant_id`، وكل استعلام بيفلتر بيه، وفيه اختبارات عزل بين شركتين.
+- كل مسار عليه الدور أو الصلاحية المطلوبة.
+- السيرفر بيرفض الكتابة لو الترخيص منتهي، حتى لو التطبيق عدّى.
+
+## التوثيق
+
+السيرفر بيولّد Swagger فيه كل المسارات مع أمثلة للطلب والرد والخطأ، وزرار Authorize لتجربة أي مسار بتوكن.
