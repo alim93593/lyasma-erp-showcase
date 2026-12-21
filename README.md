@@ -100,7 +100,7 @@
 **لسه مش شغال أو ناقص:**
 
 - أغلب أقسام الشاشة الرئيسية لسه شاشات مؤقتة (placeholder) — المخزون والمشتريات والحسابات والتقارير والإعدادات.
-- السيرفر المنشور متأخر عن الفرع الرئيسي، فمش كل المسارات شغالة على البيئة المنشورة.
+- البيئة المنشورة شغالة فعلاً: 100 مسار من 101 على `/docs-json`، منها حفظ فاتورة البيع والأصناف والشركاء وستة مسارات تقارير، والـ CORS شغال.
 - مفيش مزامنة بين الفرع والسيرفر لسه، ولا تحويلات بين المخازن، ولا جرد.
 - الطباعة (إيصالات 58/80 مم وتقارير A4) متصممة ومش متوصّلة.
 - البرنامج لسه ما اتبناش على ويندوز بشكل نهائي ولا اتجرب على جهاز حقيقي.
@@ -143,4 +143,4 @@ Flutter (desktop first, one responsive layout), flutter_bloc, go_router, get_it,
 
 ## Status
 
-An early build with a real login, a real licence screen, the application shell, a cashier collection screen, an accountant shifts screen and the platform admin area. Most other sections are still placeholders, the deployed server lags the main branch, sync and printing are not wired yet, and the app has not been built on Windows for a final run. The honest breakdown is in [progress](docs/progress.md).
+An early build with a real login, a real licence screen, the application shell, a cashier collection screen, an accountant shifts screen and the platform admin area. Most other sections are still placeholders, sync and printing are not wired yet, and the app has not been built on Windows for a final run. The deployed server serves 100 of the 101 routes, including invoice save, items, partners and the report routes, with CORS working. The honest breakdown is in [progress](docs/progress.md).
